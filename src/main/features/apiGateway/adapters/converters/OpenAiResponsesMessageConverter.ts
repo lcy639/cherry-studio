@@ -38,7 +38,7 @@ interface NamespaceSubtool {
   type: 'function'
   name: string
   description?: string | null
-  parameters?: Record<string, unknown> | null
+  parameters?: OpenAI.Responses.FunctionTool['parameters']
   strict?: boolean | null
 }
 

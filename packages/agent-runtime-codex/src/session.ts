@@ -8,6 +8,7 @@ import {
   type CodexAppServerClient,
   type CodexClientHandlers,
   type CodexIncomingRequest,
+  type CodexJsonObject,
   type CodexRequestParams,
   type CodexServerCall
 } from './appServerClient'
@@ -79,10 +80,10 @@ type ActiveTurn = {
   compacting: boolean
   unattendedDenial?: Error
   usageBaseline?: TokenCounts
-  approvalItems: Map<string, Record<string, unknown>>
+  approvalItems: Map<string, CodexJsonObject>
 }
 
-const nativeItem = z.looseObject({ id: z.string(), type: z.string() })
+const nativeItem = z.object({ id: z.string(), type: z.string() }).catchall(z.json())
 const completedTurn = z.object({
   id: z.string().optional(),
   status: z.string(),
@@ -606,7 +607,7 @@ export class CodexSession {
     }
   }
 
-  private observeManualCompaction(turn: ActiveTurn, method: string, params: Record<string, unknown>): void {
+  private observeManualCompaction(turn: ActiveTurn, method: string, params: CodexJsonObject): void {
     const operation = turn.manualCompaction
     if (!operation || params.threadId !== this.id) return
     if (method === 'error' && params.willRetry !== true) {

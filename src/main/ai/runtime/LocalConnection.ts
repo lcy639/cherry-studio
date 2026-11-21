@@ -35,6 +35,9 @@ import type {
 
 export type LocalSource = { ref: ItemRef; contextId: string; nextPart: number }
 
+type UnattendedDenial = { approved: false; reason: string }
+type ApprovalOriginalInput = Parameters<typeof toolApprovalRegistry.register>[0]['originalInput']
+
 export abstract class LocalConnection implements AgentRuntimeConnection {
   readonly sessionCostScope = 'native-session' as const
   readonly events = new AsyncEventQueue<AgentRuntimeEvent>()
@@ -269,7 +272,7 @@ export abstract class LocalConnection implements AgentRuntimeConnection {
       slot.input
     )
   }
-  protected denyUnattendedRequest(): { approved: false; reason: string } {
+  protected denyUnattendedRequest(): UnattendedDenial {
     const reason = 'The local agent requested approval or user input during a scheduled task'
     if (this.active) this.unattendedDenial = reason
     return { approved: false, reason }
@@ -328,7 +331,7 @@ export abstract class LocalConnection implements AgentRuntimeConnection {
   protected approve(
     id: string,
     name: string,
-    input: Record<string, unknown>,
+    input: ApprovalOriginalInput,
     signal?: AbortSignal
   ): Promise<DispatchDecision> {
     this.tool(id, name, input, true)

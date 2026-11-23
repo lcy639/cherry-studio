@@ -147,6 +147,7 @@ describe('available generic anti-slop rules', () => {
     '__tests__/helper.ts',
     '__mocks__/helper.ts',
     'nested/test_utils/helper.ts',
+    'packages/aiCore/setupVitest.ts',
     'packages/agent-behavior/src/contract/helper.ts',
     'packages/agent-behavior/src/fake/helper.ts',
     'scripts/e2e/regression/helper.ts',

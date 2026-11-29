@@ -328,8 +328,7 @@ class ClaudeCodeRuntimeConnection implements AgentRuntimeConnection {
     if (isFastSlashCommand(input)) {
       throw new Error('The /fast command is unavailable; use the host Fast control instead')
     }
-    // Asks the running CLI each turn: only it knows the settings tiers it loaded, and they can change.
-    if (this.sandboxed) assertSandboxSettingsUnchanged(await this.handle!.claude.settings())
+    await this.assertSandboxSettingsHold()
 
     const sdkMessage = await toSdkUserMessage(
       withAgentContext(input.message, input.context),
@@ -351,6 +350,11 @@ class ClaudeCodeRuntimeConnection implements AgentRuntimeConnection {
     this.eventQueue.push({ type: 'input-submission', contextId, result })
     applyNativeSubmissionResult(this.input.sessionId, contextId, result)
     if (result.status !== 'acknowledged') throw new Error(result.error?.message ?? result.status)
+  }
+
+  // Only the running CLI knows the settings tiers it loaded, and they can change between inputs.
+  private async assertSandboxSettingsHold(): Promise<void> {
+    if (this.sandboxed) assertSandboxSettingsUnchanged(await this.handle!.claude.settings())
   }
 
   lookupInput(contextId: string, inputId: string) {
@@ -377,6 +381,13 @@ class ClaudeCodeRuntimeConnection implements AgentRuntimeConnection {
   }
 
   private async submitSteer(input: AgentRuntimeCommand): Promise<void> {
+    try {
+      await this.assertSandboxSettingsHold()
+    } catch (error) {
+      // Nothing reached the CLI: the host queues the message as the next turn, which re-checks.
+      this.eventQueue.push({ type: 'steer-undelivered', inputIds: [input.message.id] })
+      throw error
+    }
     const sdkMessage = await toSdkUserMessage(
       withAgentContext(input.message, input.context),
       this.resumeToken,

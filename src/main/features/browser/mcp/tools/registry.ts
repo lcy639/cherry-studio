@@ -13,7 +13,7 @@ import { handleSnapshot } from './snapshot'
 import { handleCloseTab, handleListTabs, handleSwitchTab } from './tabs'
 import { handleListWebTools, handleCallWebTool } from './webMcp'
 
-/* oxlint-disable anti-slop/no-known-value-widening -- Runtime tool names share one callable contract; the server selects an allowed definition and validates its schema before dispatch. */
+/* oxlint-disable quality/no-known-value-widening -- Runtime tool names share one callable contract; the server selects an allowed definition and validates its schema before dispatch. */
 export const toolHandlers: Record<
   string,
   (controller: BrowserController, args: unknown, signal?: AbortSignal) => Promise<CallToolResult>
@@ -42,4 +42,4 @@ export const toolHandlers: Record<
   console_messages: handleConsoleMessages,
   network_requests: handleNetworkRequests
 }
-/* oxlint-enable anti-slop/no-known-value-widening */
+/* oxlint-enable quality/no-known-value-widening */

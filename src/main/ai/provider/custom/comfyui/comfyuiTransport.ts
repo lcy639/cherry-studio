@@ -91,7 +91,7 @@ const promptResponseSchema = z.object({ prompt_id: z.string().min(1) })
 const uploadResponseSchema = z.object({ name: z.string().min(1), subfolder: z.unknown().optional() })
 const systemStatsSchema = z.object({ system: z.unknown().optional() })
 
-// oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- Dynamic task and node IDs select fields from remote JSON objects; their values remain unvalidated until consumed.
+// oxlint-disable-next-line quality/no-unsafe-dictionary-type -- Dynamic task and node IDs select fields from remote JSON objects; their values remain unvalidated until consumed.
 type ResponseObject = { readonly [field: string]: unknown }
 
 const responseObjectSchema = z.custom<ResponseObject>(

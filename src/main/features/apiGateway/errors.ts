@@ -19,16 +19,16 @@ const logger = loggerService.withContext('ApiGatewayErrors')
 const providerDetails = Symbol('internal provider details')
 
 type ProviderDetails = {
-  // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- SDK data fallback may contain native values; authenticated dialect serialization owns its final JSON representation.
+  // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- SDK data fallback may contain native values; authenticated dialect serialization owns its final JSON representation.
   body: Record<string, unknown>
-  // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- Provider fields and native cause codes are preserved here; presentation readers validate the fields they consume.
+  // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- Provider fields and native cause codes are preserved here; presentation readers validate the fields they consume.
   error: Record<string, unknown>
   headers: Record<string, string>
 }
 
-// oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- Native SDK data, causes and decoded bodies share this object-container check; individual fields remain unvalidated.
+// oxlint-disable-next-line quality/no-unsafe-dictionary-type -- Native SDK data, causes and decoded bodies share this object-container check; individual fields remain unvalidated.
 function record(value: unknown): Record<string, unknown> | undefined {
-  // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- SAFETY: The non-array object container is checked; this view makes no claim about its native field values.
+  // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- SAFETY: The non-array object container is checked; this view makes no claim about its native field values.
   return value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : undefined
 }
 
@@ -37,7 +37,7 @@ export function internalGatewayError(error: unknown, fallback: SerializedError):
   error = getTerminalModelError(error)
   if (!(error instanceof Error) && !APICallError.isInstance(error)) return fallback
   const api = APICallError.isInstance(error) ? error : undefined
-  // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- Parsed JSON and the SDK data fallback merge here; native fallback values must survive until dialect serialization.
+  // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- Parsed JSON and the SDK data fallback merge here; native fallback values must survive until dialect serialization.
   let body: Record<string, unknown> = {}
 
   try {

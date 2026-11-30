@@ -347,7 +347,7 @@ export class ClaudeMessageMetadata {
     }
   }
 
-  // oxlint-disable-next-line anti-slop/no-unknown-returns -- Non-MCP tool results are normalized pass-through payloads; MCP outputs wrap content with display metadata.
+  // oxlint-disable-next-line quality/no-unknown-returns -- Non-MCP tool results are normalized pass-through payloads; MCP outputs wrap content with display metadata.
   private buildToolOutput(output: unknown, state: ToolMetadata) {
     if (state.toolType !== 'mcp') return normalizeClaudeToolResult(output)
     const content = hasMcpNonTextContent(output) ? normalizeMcpToolContent(output) : normalizeClaudeToolResult(output)
@@ -364,7 +364,7 @@ export class ClaudeMessageMetadata {
   }
 }
 
-// oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- Native and archived tool blocks are opaque until MCP recognition or selected legacy-field checks; this guard verifies only their container.
+// oxlint-disable-next-line quality/no-unsafe-dictionary-type -- Native and archived tool blocks are opaque until MCP recognition or selected legacy-field checks; this guard verifies only their container.
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
@@ -437,7 +437,7 @@ function hasMcpNonTextContent(value: unknown): boolean {
   })
 }
 
-// oxlint-disable-next-line anti-slop/no-unknown-returns -- Native Claude SDK tool blocks and JSON.parse payloads remain opaque until display/serialization.
+// oxlint-disable-next-line quality/no-unknown-returns -- Native Claude SDK tool blocks and JSON.parse payloads remain opaque until display/serialization.
 export function normalizeClaudeToolResult(result: unknown): unknown {
   if (Array.isArray(result) && result.length > 0) {
     if (

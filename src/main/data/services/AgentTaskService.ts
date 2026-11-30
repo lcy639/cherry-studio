@@ -116,7 +116,7 @@ const TASK_REUSE_METADATA_KEY = 'reuse'
 const CIRCUIT_BREAKER_PAUSED_KEY = 'circuitBreakerPaused'
 
 /** A JSON column can legally hold an array or a primitive; both would spread into garbage. */
-// oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- Stored task inputs, outputs and metadata are handler-specific; this checks the container before field-level validation.
+// oxlint-disable-next-line quality/no-unsafe-dictionary-type -- Stored task inputs, outputs and metadata are handler-specific; this checks the container before field-level validation.
 function isPlainRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
@@ -139,7 +139,7 @@ export function writeCircuitBreakerPaused(metadata: unknown, paused: boolean): J
   return next
 }
 
-// oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- Only workspace identity is parsed; the rest of the stored template must remain intact when its workspace is reset.
+// oxlint-disable-next-line quality/no-unsafe-dictionary-type -- Only workspace identity is parsed; the rest of the stored template must remain intact when its workspace is reset.
 function referencesWorkspace(value: unknown, workspaceId: string): value is Record<string, unknown> {
   if (!isPlainRecord(value)) return false
   const workspace = AgentSessionWorkspaceSourceSchema.safeParse(value.workspace)
@@ -150,7 +150,7 @@ function referencesWorkspace(value: unknown, workspaceId: string): value is Reco
 }
 
 function findWorkspaceScheduleReferences(schedules: JobScheduleSnapshot[], workspaceId: string) {
-  // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- Referenced templates retain unvalidated handler fields; workspace deletion replaces only their validated workspace reference.
+  // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- Referenced templates retain unvalidated handler fields; workspace deletion replaces only their validated workspace reference.
   const references: Array<{ schedule: JobScheduleSnapshot; template: Record<string, unknown> }> = []
 
   for (const schedule of schedules) {
@@ -184,7 +184,7 @@ export function writeTaskSessionReuse(
   metadata: JobScheduleSnapshot['metadata'] | undefined,
   reuse: TaskSessionReuse
 ): JobScheduleSnapshot['metadata'] {
-  // oxlint-disable-next-line anti-slop/no-known-value-widening -- Historical SQLite metadata can hold non-object JSON despite the snapshot type; do not spread those values.
+  // oxlint-disable-next-line quality/no-known-value-widening -- Historical SQLite metadata can hold non-object JSON despite the snapshot type; do not spread those values.
   if (!isPlainRecord(metadata)) return { [TASK_REUSE_METADATA_KEY]: reuse }
   const next = { ...metadata }
   next[TASK_REUSE_METADATA_KEY] = reuse

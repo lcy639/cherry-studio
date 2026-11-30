@@ -43,7 +43,7 @@ export function isDeepSeekHarnessPermissionMode(value: unknown): value is DeepSe
 }
 
 export function normalizeDeepSeekHarnessSettings(value: unknown) {
-  // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- SAFETY: The object container is checked; each supported preset and permission value is validated before output.
+  // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- SAFETY: The object container is checked; each supported preset and permission value is validated before output.
   const settings = value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : {}
 
   return {

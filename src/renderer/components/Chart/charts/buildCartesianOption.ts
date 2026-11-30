@@ -3,7 +3,7 @@ import type { EChartsCoreOption } from 'echarts/core'
 import type { CartesianChartOptionExtension } from '../types'
 import type { ChartTheme } from '../useChartTheme'
 
-// oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- Nested ECharts options retain arbitrary native fields and formatter callbacks; toOptionObject checks each container before mergeAxis reads or spreads it.
+// oxlint-disable-next-line quality/no-unsafe-dictionary-type -- Nested ECharts options retain arbitrary native fields and formatter callbacks; toOptionObject checks each container before mergeAxis reads or spreads it.
 type OptionObject = Record<string, unknown>
 
 export function toOptionObject(value: unknown): OptionObject {
@@ -25,7 +25,7 @@ function mergeAxis(base: OptionObject, extension: OptionObject, data?: Array<num
 
   if (data) axis.data = data
 
-  // oxlint-disable-next-line anti-slop/no-known-value-widening -- Native ECharts fields and formatter callbacks survive this partial merge without being claimed as parsed chart values.
+  // oxlint-disable-next-line quality/no-known-value-widening -- Native ECharts fields and formatter callbacks survive this partial merge without being claimed as parsed chart values.
   return Object.assign(axis, {
     axisLine: {
       ...baseAxisLine,

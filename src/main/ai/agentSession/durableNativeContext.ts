@@ -38,7 +38,7 @@ function readDurableErrorDetails(error: unknown): DurableErrorDetails {
 
   for (const key of ['errno', 'syscall', 'i18nKey'] as const) {
     try {
-      // oxlint-disable-next-line anti-slop/no-reflect-get -- Read virtual native error fields without a has trap; unreadable properties cannot replace the original failure.
+      // oxlint-disable-next-line quality/no-reflect-get -- Read virtual native error fields without a has trap; unreadable properties cannot replace the original failure.
       const value: unknown = Reflect.get(error, key)
 
       if (key === 'i18nKey') details.storageMarker = value === DURABLE_STORAGE_ERROR_I18N_KEY ? 'present' : 'absent'

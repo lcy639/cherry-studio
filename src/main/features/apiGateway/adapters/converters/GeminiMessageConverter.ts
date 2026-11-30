@@ -229,9 +229,9 @@ function takeToolOutput(call: GeminiFunctionCall, responses: CollectedToolRespon
  */
 function geminiSchemaToJsonSchema(schema: unknown): JsonSchemaLike {
   if (!schema || typeof schema !== 'object') return {}
-  // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- SAFETY: Only the schema container is checked; client extension keywords retain their original unvalidated values.
+  // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- SAFETY: Only the schema container is checked; client extension keywords retain their original unvalidated values.
   const source = schema as Record<string, unknown>
-  // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- Normalizing type names does not validate extension keyword values; forward them without claiming a closed schema.
+  // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- Normalizing type names does not validate extension keyword values; forward them without claiming a closed schema.
   const result: Record<string, unknown> = {}
 
   for (const [key, value] of Object.entries(source)) {

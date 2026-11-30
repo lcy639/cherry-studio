@@ -80,20 +80,20 @@ function toHostOrUrl(url: string): string {
   }
 }
 
-// oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- Persisted provider references have unvalidated extension fields; only the nested content string is consumed.
+// oxlint-disable-next-line quality/no-unsafe-dictionary-type -- Persisted provider references have unvalidated extension fields; only the nested content string is consumed.
 function extractOpenRouterContent(entry: Record<string, unknown>): string | undefined {
   if (!entry.providerMetadata || typeof entry.providerMetadata !== 'object') return undefined
-  // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- SAFETY: The metadata object is checked above; its provider-specific values remain unvalidated.
+  // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- SAFETY: The metadata object is checked above; its provider-specific values remain unvalidated.
   const providerMetadata = entry.providerMetadata as Record<string, unknown>
 
   if (!providerMetadata.openrouter || typeof providerMetadata.openrouter !== 'object') return undefined
-  // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- SAFETY: The namespace object is checked above; content is accepted only after the string check below.
+  // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- SAFETY: The namespace object is checked above; content is accepted only after the string check below.
   const openrouterMeta = providerMetadata.openrouter as Record<string, unknown>
 
   return typeof openrouterMeta.content === 'string' ? openrouterMeta.content : undefined
 }
 
-// oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- Stored citation fields are unvalidated; only a finite positive number may enter the display projection.
+// oxlint-disable-next-line quality/no-unsafe-dictionary-type -- Stored citation fields are unvalidated; only a finite positive number may enter the display projection.
 function readExplicitCitationNumber(entry: Record<string, unknown>): number {
   const value = entry.number
 
@@ -112,17 +112,17 @@ function normalizeWebResult(result: unknown): Citation | null {
   }
 
   if (!result || typeof result !== 'object') return null
-  // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- SAFETY: The object container is checked; each URL, title, content and citation number is validated before use.
+  // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- SAFETY: The object container is checked; each URL, title, content and citation number is validated before use.
   const entry = result as Record<string, unknown>
 
   // SAFETY: The branch checks the nested citation container; URL and title stay unknown until their string checks.
   const openAiUrlCitation =
     entry.url_citation && typeof entry.url_citation === 'object'
-      ? // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- SAFETY: The nested citation object is checked; URL and title remain unknown until the string checks below.
+      ? // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- SAFETY: The nested citation object is checked; URL and title remain unknown until the string checks below.
         (entry.url_citation as Record<string, unknown>)
       : undefined
 
-  // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- SAFETY: The web container is checked; provider-specific fields remain unknown until the scalar readers validate them.
+  // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- SAFETY: The web container is checked; provider-specific fields remain unknown until the scalar readers validate them.
   const webEntry = entry.web && typeof entry.web === 'object' ? (entry.web as Record<string, unknown>) : undefined
 
   const url =
@@ -153,7 +153,7 @@ function normalizeWebResult(result: unknown): Citation | null {
 }
 
 function normalizeWebResults(results: unknown): Citation[] {
-  // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- SAFETY: Only the object container is checked; stored provider extension fields remain unvalidated.
+  // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- SAFETY: Only the object container is checked; stored provider extension fields remain unvalidated.
   const obj = results && typeof results === 'object' ? (results as Record<string, unknown>) : undefined
 
   // Gemini grounding format: { groundingChunks, groundingSupports }

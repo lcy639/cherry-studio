@@ -115,7 +115,7 @@ function historicalJson(value: unknown) {
   })
 }
 
-// oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- External Codex thread_items JSON carries open activity payloads; each branch validates the fields it reads and serializes unknown activities verbatim.
+// oxlint-disable-next-line quality/no-unsafe-dictionary-type -- External Codex thread_items JSON carries open activity payloads; each branch validates the fields it reads and serializes unknown activities verbatim.
 function itemContent(item: Record<string, unknown>): Pick<NormalizedMessage, 'role' | 'data'> | undefined {
   const parts: MessageData['parts'] = []
   let role: NormalizedMessage['role'] = 'system'
@@ -266,7 +266,7 @@ export async function readDatabaseSession(ref: SessionRef, signal: AbortSignal):
       session.inputBytes += Buffer.byteLength(row.item_json)
       if (session.inputBytes > IMPORT_LIMITS.session) throw new Error('session_limit')
       hash.update(JSON.stringify([row.item_id, row.rollout_ordinal, row.created_at_ms])).update(row.item_json)
-      // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- External Codex thread_items JSON carries open activity payloads; itemContent validates each supported variant.
+      // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- External Codex thread_items JSON carries open activity payloads; itemContent validates each supported variant.
       let item: Record<string, unknown>
       try {
         item = object.parse(JSON.parse(row.item_json))

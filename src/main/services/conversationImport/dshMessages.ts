@@ -5,7 +5,7 @@ import { formatClaudeTool } from '@data/services/importedHistoryText'
 import { readDshArchive } from './dshArchive'
 import { IMPORT_LIMITS, type NormalizedMessage, type NormalizedSession } from './types'
 
-// oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- External DeepSeek Harness JSONL records span multiple schema versions; helper readers validate every accessed field.
+// oxlint-disable-next-line quality/no-unsafe-dictionary-type -- External DeepSeek Harness JSONL records span multiple schema versions; helper readers validate every accessed field.
 type Fields = Record<string, unknown>
 type Part = { type: 'text' | 'reasoning'; text: string }
 type PendingStream = {
@@ -14,7 +14,7 @@ type PendingStream = {
   line: number
   inferred: boolean
   terminal?: boolean
-  // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- Stream fragments hold raw parsed JSONL blocks until flushed and projected via helper readers.
+  // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- Stream fragments hold raw parsed JSONL blocks until flushed and projected via helper readers.
   fragments: Map<number, Fields>
 }
 

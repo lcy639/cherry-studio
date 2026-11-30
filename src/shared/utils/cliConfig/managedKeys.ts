@@ -99,12 +99,12 @@ export function mergeManagedSettingsKeys(...groups: ManagedSettingsKeys[]): Mana
     }
   }
 
-  // oxlint-disable-next-line anti-slop/no-known-value-widening -- Section names are runtime keys; publish read-only lists instead of exposing the mutable accumulator.
+  // oxlint-disable-next-line quality/no-known-value-widening -- Section names are runtime keys; publish read-only lists instead of exposing the mutable accumulator.
   return merged
 }
 
 export function applyManagedJsonSettings(
-  // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- Existing file values can be native TOML or foreign JSON fields; this helper copies and removes keys without parsing them.
+  // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- Existing file values can be native TOML or foreign JSON fields; this helper copies and removes keys without parsing them.
   target: Record<string, unknown>,
   source: NonNullable<CliConfigWriteArgs['configBlob']>,
   managedKeys: ManagedSettingsKeys,
@@ -134,7 +134,7 @@ export function applyManagedJsonSettings(
 
 /** Kimi's TOML config adds managed top-level keys on top of the section merge. */
 export function applyManagedTomlSettings(
-  // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- Native TOML and raw edited values are preserved here; target-format serialization performs the final validation.
+  // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- Native TOML and raw edited values are preserved here; target-format serialization performs the final validation.
   target: Record<string, unknown>,
   source: NonNullable<CliConfigWriteArgs['configBlob']>
 ): void {
@@ -143,7 +143,7 @@ export function applyManagedTomlSettings(
 
 /** Kimi's TOML config build path: only clears/restores the WRITABLE subset (unlike clear.ts's full wipe). */
 export function applyWritableTomlSettings(
-  // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- Native TOML and raw edited values are preserved here; target-format serialization performs the final validation.
+  // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- Native TOML and raw edited values are preserved here; target-format serialization performs the final validation.
   target: Record<string, unknown>,
   source: NonNullable<CliConfigWriteArgs['configBlob']>
 ): void {

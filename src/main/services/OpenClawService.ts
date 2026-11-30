@@ -379,7 +379,7 @@ export interface OpenClawModelConfig {
       range: [number, number] | [number]
     }>
   }
-  // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- Hand-edited model extensions remain unvalidated until pickSchemaSupportedProperties checks serialization and CLI schema support.
+  // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- Hand-edited model extensions remain unvalidated until pickSchemaSupportedProperties checks serialization and CLI schema support.
   [key: string]: unknown
 }
 

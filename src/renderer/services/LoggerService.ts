@@ -50,7 +50,7 @@ function forceMainLog(value: unknown): boolean {
   try {
     if (value === null || (typeof value !== 'object' && typeof value !== 'function')) return false
 
-    // oxlint-disable-next-line anti-slop/no-reflect-get -- Preserve virtual Proxy getters without requiring a separate has trap; the surrounding catch handles unreadable markers.
+    // oxlint-disable-next-line quality/no-reflect-get -- Preserve virtual Proxy getters without requiring a separate has trap; the surrounding catch handles unreadable markers.
     return Reflect.get(value, 'logToMain') === true
   } catch {
     return false

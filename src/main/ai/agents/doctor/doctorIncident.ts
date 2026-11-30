@@ -102,9 +102,9 @@ export function readIncidentMessage(incident: DoctorAgentIncident): IncidentMess
   }
 }
 
-// oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- Stored error extensions are unvalidated; selected fields remain opaque until model-bound redaction.
+// oxlint-disable-next-line quality/no-unsafe-dictionary-type -- Stored error extensions are unvalidated; selected fields remain opaque until model-bound redaction.
 function projectError(data: Record<string, unknown>) {
-  // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- Projection limits field names but does not establish types for cause and provider extensions.
+  // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- Projection limits field names but does not establish types for cause and provider extensions.
   const projected: Partial<Record<(typeof ERROR_FIELDS)[number], unknown>> & {
     responseBody?: string
     attempts?: Array<{ statusCode: unknown; message: string | undefined }>
@@ -324,12 +324,12 @@ export function incidentLogs(incident: DoctorAgentIncident, limit: number): Seri
   return untrustedForModel({ count: matches.length, entries })
 }
 
-// oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- Stored request values remain opaque until redaction; this projection only bounds content and selected fields.
+// oxlint-disable-next-line quality/no-unsafe-dictionary-type -- Stored request values remain opaque until redaction; this projection only bounds content and selected fields.
 function requestShape(body: unknown): Record<string, unknown> | undefined {
   if (typeof body !== 'object' || body === null || Array.isArray(body)) return undefined
-  // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type, anti-slop/no-known-value-widening -- This summary combines runtime content keys with raw parameters; model-bound redaction owns its output contract.
+  // oxlint-disable-next-line quality/no-unsafe-dictionary-type, quality/no-known-value-widening -- This summary combines runtime content keys with raw parameters; model-bound redaction owns its output contract.
   const shape: Record<string, unknown> = { keys: Object.keys(body) }
-  // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- Measuring JSON length does not parse or validate the retained raw parameter values.
+  // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- Measuring JSON length does not parse or validate the retained raw parameter values.
   const params: Record<string, unknown> = {}
 
   for (const [key, value] of Object.entries(body)) {

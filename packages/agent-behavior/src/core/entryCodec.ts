@@ -30,7 +30,7 @@ export type RawEntry = {
   readonly text?: string
 }
 
-// oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- Native extension records contain unvalidated values; individual decoders check only the fields they consume.
+// oxlint-disable-next-line quality/no-unsafe-dictionary-type -- Native extension records contain unvalidated values; individual decoders check only the fields they consume.
 type RawFields = { readonly [field: string]: unknown }
 
 const isRawFields = (value: unknown): value is RawFields =>

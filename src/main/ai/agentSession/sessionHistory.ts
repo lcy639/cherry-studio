@@ -9,23 +9,34 @@ import { matchImportedToolText } from '@data/services/importedHistoryText'
 import { spliceTextAtKey } from '@main/ai/contextBuild/toolOutputStore'
 import { isPersistedToolOutput, PERSIST_HEAD_CHARS, PERSIST_TAIL_CHARS } from '@shared/ai/transport'
 import type { CherryMessagePart } from '@shared/data/types/message'
-import { SerializableSchema } from '@shared/utils/serializable'
+import type { Serializable } from '@shared/types/serializable'
+import { isSerializable, SerializableSchema } from '@shared/utils/serializable'
 
 function formatToolExcerpt({ head, tail }: Pick<ReturnType<typeof computeHeadTailExcerpt>, 'head' | 'tail'>) {
   return `${head}\n[Historical tool output truncated; middle omitted]\n${tail}`
 }
 
-function historyToolOutput(output: unknown): unknown {
+function historyToolOutput(output: unknown): Serializable | undefined {
+  let resolved: Serializable
   if (isPersistedToolOutput(output)) {
     const ref = output.$persistedToolOutput
     if (ref.shape !== 'entities') return formatToolExcerpt(ref)
-    output = ref.blobRefs.reduce(
+    resolved = ref.blobRefs.reduce(
       (skeleton, blob) => spliceTextAtKey(skeleton, blob.key, formatToolExcerpt(blob)),
       SerializableSchema.parse(ref.skeleton)
     )
+  } else if (isSerializable(output)) {
+    resolved = output
+  } else {
+    const serialized = JSON.stringify(output)
+    if (serialized === undefined) return undefined
+    if (serialized.length > PERSIST_HEAD_CHARS + PERSIST_TAIL_CHARS) {
+      return formatToolExcerpt(computeHeadTailExcerpt(serialized, PERSIST_HEAD_CHARS, PERSIST_TAIL_CHARS))
+    }
+    resolved = SerializableSchema.parse(JSON.parse(serialized))
   }
-  const text = typeof output === 'string' ? output : JSON.stringify(output)
-  if (text === undefined || text.length <= PERSIST_HEAD_CHARS + PERSIST_TAIL_CHARS) return output
+  const text = typeof resolved === 'string' ? resolved : JSON.stringify(resolved)
+  if (text.length <= PERSIST_HEAD_CHARS + PERSIST_TAIL_CHARS) return resolved
   return formatToolExcerpt(computeHeadTailExcerpt(text, PERSIST_HEAD_CHARS, PERSIST_TAIL_CHARS))
 }
 

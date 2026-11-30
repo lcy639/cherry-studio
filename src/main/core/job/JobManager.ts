@@ -47,7 +47,7 @@ function readFailureMessage(error: unknown): string | undefined {
   try {
     if (error === null || (typeof error !== 'object' && typeof error !== 'function')) return undefined
 
-    // oxlint-disable-next-line anti-slop/no-reflect-get -- Rejections may have virtual Proxy fields; unreadable message getters remain contained by this boundary.
+    // oxlint-disable-next-line quality/no-reflect-get -- Rejections may have virtual Proxy fields; unreadable message getters remain contained by this boundary.
     const message = Reflect.get(error, 'message')
 
     return typeof message === 'string' ? message : undefined

@@ -37,7 +37,7 @@ import type { ClaudeCodeSettings } from './types'
 const logger = loggerService.withContext('ClaudeCodeHooks')
 const EXIT_PLAN_MODE_TOOL_NAME = 'ExitPlanMode'
 
-// oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- SDK tool arguments retain opaque values after container validation; consumers check their own fields.
+// oxlint-disable-next-line quality/no-unsafe-dictionary-type -- SDK tool arguments retain opaque values after container validation; consumers check their own fields.
 const ToolGuardInputSchema = z.custom<Readonly<Record<string, unknown>>>(
   (value: unknown) => typeof value === 'object' && value !== null && !Array.isArray(value)
 )

@@ -93,7 +93,7 @@ const CLAUDE_PROVIDER_ENV_KEYS = ['ANTHROPIC_BASE_URL', ...CLAUDE_CREDENTIAL_ENV
 
 export function scheduledClaudeEnvironment(
   base: Record<string, string>,
-  // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- Parsed Claude settings JSON retains unvalidated user keys; only known provider env strings are extracted below.
+  // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- Parsed Claude settings JSON retains unvalidated user keys; only known provider env strings are extracted below.
   settings: Record<string, unknown> | undefined,
   overrides: Record<string, string>,
   merge: (...sources: Record<string, string>[]) => Record<string, string>

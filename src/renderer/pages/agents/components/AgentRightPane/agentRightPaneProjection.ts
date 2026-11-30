@@ -123,7 +123,7 @@ function getPartWithoutParentMetadata(part: CherryMessagePart): CherryMessagePar
   return stripped
 }
 
-// oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- Live and persisted tool fields stay raw until their text, task and artifact readers validate the values they consume.
+// oxlint-disable-next-line quality/no-unsafe-dictionary-type -- Live and persisted tool fields stay raw until their text, task and artifact readers validate the values they consume.
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
@@ -140,7 +140,7 @@ function getToolPartState(part: CherryMessagePart): string | undefined {
   return typeof state === 'string' ? state : undefined
 }
 
-// oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- Native task envelopes can contain opaque extension values; isTaskRecord and task-specific readers own their validation.
+// oxlint-disable-next-line quality/no-unsafe-dictionary-type -- Native task envelopes can contain opaque extension values; isTaskRecord and task-specific readers own their validation.
 function getTaskToolResult(part: AgentToolPart): string | Record<string, unknown> | undefined {
   const output = part.output
   const result = isRecord(output) && 'content' in output ? output.content : output
@@ -722,7 +722,7 @@ function applyTaskToolPart(
 
     if (isDeletedTaskStatus(taskStatus)) {
       if (getToolPartState(part) !== 'output-available') return true
-      // oxlint-disable-next-line anti-slop/no-known-value-widening -- Native task results can be text or opaque records; only an explicit success marker confirms a record deletion.
+      // oxlint-disable-next-line quality/no-known-value-widening -- Native task results can be text or opaque records; only an explicit success marker confirms a record deletion.
       const deleted = (isRecord(output) && output.success === true) || output === `Updated task #${id} deleted`
 
       if (!deleted) return true

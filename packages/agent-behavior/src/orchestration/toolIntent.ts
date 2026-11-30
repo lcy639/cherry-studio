@@ -36,7 +36,7 @@ type PreparedTool<T, Prepared> = Omit<T, 'prepareArguments'> & {
   readonly prepareArguments: <Args>(args: Args) => Prepared | ReturnType<typeof withoutToolIntent<Args>>
 }
 
-// oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- Native schema objects can carry library extensions; only their type and properties containers are inspected here.
+// oxlint-disable-next-line quality/no-unsafe-dictionary-type -- Native schema objects can carry library extensions; only their type and properties containers are inspected here.
 type Schema = Record<string, unknown>
 
 const isRecord = (value: unknown): value is Schema =>
@@ -54,8 +54,8 @@ function intentFreeProperties(parameters: unknown) {
 }
 
 /** `args` without `intent`; the same object when it has none, and never a mutation of the caller's object. */
-// oxlint-disable anti-slop/no-known-value-widening -- Removing intent cannot preserve every generic argument shape; remaining own values stay unvalidated until the native tool validates them.
-// oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- Unvalidated tool arguments retain opaque own values; each native tool validates them after intent removal.
+// oxlint-disable quality/no-known-value-widening -- Removing intent cannot preserve every generic argument shape; remaining own values stay unvalidated until the native tool validates them.
+// oxlint-disable-next-line quality/no-unsafe-dictionary-type -- Unvalidated tool arguments retain opaque own values; each native tool validates them after intent removal.
 export function withoutToolIntent<Args>(args: Args): Args | Record<string, unknown> {
   if (!isRecord(args) || !(TOOL_INTENT_ARG in args)) return args
   const rest = { ...args }
@@ -63,7 +63,7 @@ export function withoutToolIntent<Args>(args: Args): Args | Record<string, unkno
 
   return rest
 }
-// oxlint-enable anti-slop/no-known-value-widening
+// oxlint-enable quality/no-known-value-widening
 
 /**
  * A transform that removes `intent` from each call before anything else reads it: the tool's own argument repair,

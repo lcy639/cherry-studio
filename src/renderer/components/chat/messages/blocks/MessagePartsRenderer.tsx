@@ -171,7 +171,7 @@ function estimatePayloadLength(value: unknown, budget: number, depth = 0): numbe
 
   if (typeof value === 'object') {
     let total = 0
-    // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- Tool payloads are arbitrary unvalidated objects; own keys are walked lazily within a byte budget.
+    // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- Tool payloads are arbitrary unvalidated objects; own keys are walked lazily within a byte budget.
     const record = value as Record<string, unknown>
     // Enumerated key by key: `Object.entries` reads every value up front, so a wide
     // payload would be fully traversed before the budget below could stop the walk.
@@ -633,7 +633,7 @@ function getDisplayProjection(
     hoistAttachments && entry.part.type === 'file' && isHoistableFilePart(entry.part, hoistNonImageFiles)
 
   if (message.role !== 'user' || visibleComposerFileTokens.length === 0) {
-    // oxlint-disable-next-line anti-slop/no-known-value-widening -- Both projection branches expose shared token and preview collections as readonly to their rendering consumers.
+    // oxlint-disable-next-line quality/no-known-value-widening -- Both projection branches expose shared token and preview collections as readonly to their rendering consumers.
     return {
       entries: entries.filter((entry) => !isHoistedEntry(entry)),
       hiddenImageTokens: EMPTY_HIDDEN_COMPOSER_TOKENS,
@@ -736,7 +736,7 @@ function getDisplayProjection(
     }
   }
 
-  // oxlint-disable-next-line anti-slop/no-known-value-widening -- Preserve the same readonly projection contract when this branch constructs mutable collections internally.
+  // oxlint-disable-next-line quality/no-known-value-widening -- Preserve the same readonly projection contract when this branch constructs mutable collections internally.
   return {
     entries: displayEntries.filter((entry) => !rendersOnlyHoistedTokens(entry, hiddenImageTokens)),
     hiddenImageTokens,

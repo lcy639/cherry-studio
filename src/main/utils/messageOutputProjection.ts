@@ -59,7 +59,7 @@ const CITABLE_TOOL_NAMES: ReadonlySet<string> = new Set([
   KB_READ_TOOL_NAME
 ])
 
-// oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- Live and historical tool envelopes have opaque extensions; attribution checks and citation schemas validate displayable fields.
+// oxlint-disable-next-line quality/no-unsafe-dictionary-type -- Live and historical tool envelopes have opaque extensions; attribution checks and citation schemas validate displayable fields.
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
@@ -165,7 +165,7 @@ function toCitationSkeleton(output: unknown) {
 
   if (content === undefined) return undefined
 
-  // oxlint-disable-next-line anti-slop/no-known-value-widening -- Publish only individually checked metadata fields, preserving omission of optional identifiers.
+  // oxlint-disable-next-line quality/no-known-value-widening -- Publish only individually checked metadata fields, preserving omission of optional identifiers.
   const projectedMetadata: { type: 'mcp'; name?: string; serverId?: string; serverName?: string } = { type: 'mcp' }
 
   if (toolName) projectedMetadata.name = toolName

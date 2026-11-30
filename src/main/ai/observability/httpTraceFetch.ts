@@ -49,7 +49,7 @@ function projectTraceException(error: unknown) {
   if (error !== null && (typeof error === 'object' || typeof error === 'function')) {
     for (const key of ['code', 'name', 'message', 'stack'] as const) {
       try {
-        // oxlint-disable-next-line anti-slop/no-reflect-get -- Virtual error fields may have no has trap; each unreadable getter is isolated from the other fields.
+        // oxlint-disable-next-line quality/no-reflect-get -- Virtual error fields may have no has trap; each unreadable getter is isolated from the other fields.
         const value: unknown = Reflect.get(error, key)
 
         if (key === 'code') {

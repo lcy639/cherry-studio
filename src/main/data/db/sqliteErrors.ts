@@ -249,7 +249,7 @@ export function classifySqliteError(e: unknown): SqliteConstraint | null {
 export function withSqliteErrors<T>(
   operation: () => T,
   handlers: SqliteErrorHandlers
-  // oxlint-disable-next-line no-unused-vars, anti-slop/no-unknown-returns -- Only then's callability matters; its arguments and return value may be arbitrary.
+  // oxlint-disable-next-line no-unused-vars, quality/no-unknown-returns -- Only then's callability matters; its arguments and return value may be arbitrary.
 ): T extends { then: (...args: infer _Args) => unknown } ? Promise<Awaited<T>> : T
 /* eslint-enable @typescript-eslint/no-unused-vars */
 export function withSqliteErrors<T>(operation: () => T, handlers: SqliteErrorHandlers) {

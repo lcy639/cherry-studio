@@ -16,12 +16,12 @@ import { readGithubSkillCatalog, resolveGithubSkillSourceUrl } from './skillRemo
 
 const MAX_FEED_BYTES = 16 * 1024 * 1024
 
-// oxlint-disable anti-slop/no-unsafe-dictionary-type -- JSON/RSS container checks leave fields unvalidated; text and URL readers own their decoding.
+// oxlint-disable quality/no-unsafe-dictionary-type -- JSON/RSS container checks leave fields unvalidated; text and URL readers own their decoding.
 // SAFETY: The branch establishes an object container only; field values stay unknown for the existing feed readers.
 const record = (value: unknown): Record<string, unknown> =>
   value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : {}
 
-// oxlint-enable anti-slop/no-unsafe-dictionary-type
+// oxlint-enable quality/no-unsafe-dictionary-type
 const text = (value: unknown): string => (typeof value === 'string' ? value : '')
 
 const array = (value: unknown): unknown[] => (Array.isArray(value) ? value : value ? [value] : [])

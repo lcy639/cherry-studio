@@ -121,7 +121,7 @@ function toString(value: unknown): string | undefined {
   return isString(value) ? value : undefined
 }
 
-// oxlint-disable anti-slop/no-unknown-returns, anti-slop/no-known-value-widening -- Recovered YAML values remain unvalidated; metadata readers narrow each selected field.
+// oxlint-disable quality/no-unknown-returns, quality/no-known-value-widening -- Recovered YAML values remain unvalidated; metadata readers narrow each selected field.
 function parseLooseValue(raw: string): unknown {
   if (!raw) return ''
 
@@ -133,7 +133,7 @@ function parseLooseValue(raw: string): unknown {
     return raw
   }
 }
-// oxlint-enable anti-slop/no-unknown-returns, anti-slop/no-known-value-widening
+// oxlint-enable quality/no-unknown-returns, quality/no-known-value-widening
 
 function parseFrontmatterLoose(content: string) {
   const lines = content.split(/\r?\n/)
@@ -221,7 +221,7 @@ export async function parsePluginMetadata(
   const content = await fs.promises.readFile(filePath, 'utf8')
   const stats = await fs.promises.stat(filePath)
 
-  // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- YAML and JSON fields are unvalidated metadata; readers check each selected field.
+  // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- YAML and JSON fields are unvalidated metadata; readers check each selected field.
   let data: Record<string, unknown> = {}
 
   try {
@@ -382,7 +382,7 @@ export async function parseSkillMetadata(
     })
   }
 
-  // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- YAML and JSON fields are unvalidated metadata; readers check each selected field.
+  // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- YAML and JSON fields are unvalidated metadata; readers check each selected field.
   let data: Record<string, unknown> = {}
 
   try {

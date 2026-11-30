@@ -59,7 +59,7 @@ export interface AiRequestContext<TParams = unknown, TResult = unknown> {
 
   middlewares?: LanguageModelMiddleware[]
 
-  // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- Third-party plugins own undeclared context fields; retain arbitrary values and require narrowing before use.
+  // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- Third-party plugins own undeclared context fields; retain arbitrary values and require narrowing before use.
   [key: string]: unknown
 }
 

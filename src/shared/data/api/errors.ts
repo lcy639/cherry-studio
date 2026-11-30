@@ -319,7 +319,7 @@ export type ErrorDetailsMap = {
 export type DetailsForCode<T extends string> = T extends keyof ErrorDetailsMap
   ? { [K in keyof ErrorDetailsMap[T]]: ErrorDetailsMap[T][K] }
   :
-      // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- Unmapped error codes retain caller-owned extension details; only mapped codes define specific field types.
+      // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- Unmapped error codes retain caller-owned extension details; only mapped codes define specific field types.
       Record<string, unknown> | undefined
 
 // ============================================================================
@@ -370,7 +370,7 @@ export interface SerializedDataApiError {
   /** HTTP status code */
   status: number
   /** Structured error details */
-  // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- IPC preserves extension details without validating their values; readers must check fields before use.
+  // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- IPC preserves extension details without validating their values; readers must check fields before use.
   details?: Record<string, unknown>
   /** Request context for debugging */
   requestContext?: RequestContext

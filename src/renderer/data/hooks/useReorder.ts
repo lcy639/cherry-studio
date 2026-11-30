@@ -57,7 +57,7 @@ type ParameterizedSortableCollectionPath = {
   [Path in SortableCollectionPath]: Path extends `${string}/:${string}` ? Path : never
 }[SortableCollectionPath]
 
-// oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- Cached rows have heterogeneous fields; ordering checks the selected string identity and preserves every other value.
+// oxlint-disable-next-line quality/no-unsafe-dictionary-type -- Cached rows have heterogeneous fields; ordering checks the selected string identity and preserves every other value.
 type ItemList = Array<Record<string, unknown>>
 
 type CollectionPage = { items: ItemList }
@@ -68,7 +68,7 @@ type InfiniteCollectionCache = CollectionPage[]
 
 type CollectionCache = SingleCollectionCache | InfiniteCollectionCache
 
-// oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- Extra body fields belong to each endpoint; this hook reads only the anchor and forwards the remaining values unchanged.
+// oxlint-disable-next-line quality/no-unsafe-dictionary-type -- Extra body fields belong to each endpoint; this hook reads only the anchor and forwards the remaining values unchanged.
 export type ReorderRequest = OrderRequest | ({ anchor: OrderRequest } & Record<string, unknown>)
 
 /**
@@ -293,11 +293,11 @@ export function useReorder<Cache>(
       if (options?.updateItems) return options.updateItems(cache, items)
 
       if (options?.infinite) {
-        // oxlint-disable-next-line anti-slop/no-known-value-widening -- SWR's caller-defined Cache is unchecked; the fallback must recognize item pages before rebuilding them.
+        // oxlint-disable-next-line quality/no-known-value-widening -- SWR's caller-defined Cache is unchecked; the fallback must recognize item pages before rebuilding them.
         return isInfiniteCollectionCache(cache) ? updateInfiniteItems(cache, items) : undefined
       }
 
-      // oxlint-disable-next-line anti-slop/no-known-value-widening -- Without custom accessors, only a validated row list or items wrapper can receive the optimistic update.
+      // oxlint-disable-next-line quality/no-known-value-widening -- Without custom accessors, only a validated row list or items wrapper can receive the optimistic update.
       return isItemList(cache) || isCollectionPage(cache) ? defaultUpdateItems(cache, items) : undefined
     },
     [options?.updateItems, options?.infinite]

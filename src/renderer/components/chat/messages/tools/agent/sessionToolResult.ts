@@ -79,7 +79,7 @@ export interface SessionSendResult {
   }
 }
 
-// oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- This guard checks only the object container; each receipt reader validates the fields it consumes.
+// oxlint-disable-next-line quality/no-unsafe-dictionary-type -- This guard checks only the object container; each receipt reader validates the fields it consumes.
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }

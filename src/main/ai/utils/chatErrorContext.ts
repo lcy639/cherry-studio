@@ -46,7 +46,7 @@ function responseShape(value: unknown): Serializable {
 
 function containsPayload(error: unknown, depth = 0): boolean {
   if (typeof error !== 'object' || error === null) return false
-  // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- SAFETY: Only the error container is checked; native fields and nested causes remain opaque until validation or bounded redaction.
+  // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- SAFETY: Only the error container is checked; native fields and nested causes remain opaque until validation or bounded redaction.
   const source = error as Record<string, unknown>
 
   if (['requestBodyValues', 'responseBody', 'data', 'text', 'value', 'issues'].some((key) => source[key] != null))
@@ -60,11 +60,11 @@ function containsPayload(error: unknown, depth = 0): boolean {
 
 function collectErrorContext(error: unknown, depth: number, hideMessage: boolean): Record<string, Serializable> {
   if (!(typeof error === 'object' && error !== null)) {
-    // oxlint-disable-next-line anti-slop/no-known-value-widening -- Every branch contributes bounded Serializable fields to the same dynamic diagnostic context.
+    // oxlint-disable-next-line quality/no-known-value-widening -- Every branch contributes bounded Serializable fields to the same dynamic diagnostic context.
     return { errorMessage: hideMessage ? redactToShape(error) : safeText(String(error), MAX_MESSAGE_CHARS) }
   }
 
-  // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- SAFETY: Only the error container is checked; native fields and nested causes remain opaque until validation or bounded redaction.
+  // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- SAFETY: Only the error container is checked; native fields and nested causes remain opaque until validation or bounded redaction.
   const source = error as Record<string, unknown>
 
   const context: Record<string, Serializable> = getSafeAiSdkErrorDiscriminants({

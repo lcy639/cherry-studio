@@ -4,7 +4,7 @@ import { classifyErrorCategory, type ErrorCategory, isErrorCategory } from '@sha
 
 export type { ErrorCategory } from '@shared/utils/errorCategory'
 
-// oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- Nested provider failures are partial and may retain native extensions; classification checks only selected fields.
+// oxlint-disable-next-line quality/no-unsafe-dictionary-type -- Nested provider failures are partial and may retain native extensions; classification checks only selected fields.
 type RawErrorSource = Readonly<Record<string, unknown>>
 
 function isRawErrorSource(value: unknown): value is RawErrorSource {

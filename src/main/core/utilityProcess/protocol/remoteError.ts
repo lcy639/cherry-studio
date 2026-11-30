@@ -8,7 +8,7 @@ import type { RemoteErrorShape } from './frames'
 export function toRemoteError(error: unknown): RemoteErrorShape {
   try {
     if (error instanceof Error) {
-      // oxlint-disable-next-line anti-slop/no-reflect-get -- Error codes may be virtual Proxy fields; the serialization guard contains unreadable properties and checks the primitive result below.
+      // oxlint-disable-next-line quality/no-reflect-get -- Error codes may be virtual Proxy fields; the serialization guard contains unreadable properties and checks the primitive result below.
       const code = Reflect.get(error, 'code')
 
       const shape: RemoteErrorShape = { name: String(error.name || 'Error'), message: String(error.message) }

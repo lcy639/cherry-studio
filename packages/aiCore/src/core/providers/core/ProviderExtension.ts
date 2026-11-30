@@ -16,7 +16,7 @@ interface ProviderCreation<TProvider extends ProviderV3> {
 /**
  * Imported module namespace; the configured creator export is checked at runtime.
  */
-// oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- Dynamic modules also export unrelated helpers and constants; check the selected creator before calling it.
+// oxlint-disable-next-line quality/no-unsafe-dictionary-type -- Dynamic modules also export unrelated helpers and constants; check the selected creator before calling it.
 export type ProviderModule = Record<string, unknown>
 
 /**

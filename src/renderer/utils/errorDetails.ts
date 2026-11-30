@@ -71,7 +71,7 @@ export function readErrorMessage(error: unknown): string {
     if (error instanceof Error) return String(error.message)
 
     if (error !== null && (typeof error === 'object' || typeof error === 'function')) {
-      // oxlint-disable-next-line anti-slop/no-reflect-get -- IPC failures may expose a virtual message property; the surrounding catch contains unreadable getters and Proxy traps.
+      // oxlint-disable-next-line quality/no-reflect-get -- IPC failures may expose a virtual message property; the surrounding catch contains unreadable getters and Proxy traps.
       const message = Reflect.get(error, 'message')
 
       if (typeof message === 'string') return message

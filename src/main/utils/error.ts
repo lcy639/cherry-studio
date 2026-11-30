@@ -14,7 +14,7 @@ export function getErrorCode(error: unknown): string | undefined {
   try {
     if (error === null || (typeof error !== 'object' && typeof error !== 'function')) return undefined
 
-    // oxlint-disable-next-line anti-slop/no-reflect-get -- Read virtual Proxy codes without requiring a has trap; the surrounding catch contains unreadable properties.
+    // oxlint-disable-next-line quality/no-reflect-get -- Read virtual Proxy codes without requiring a has trap; the surrounding catch contains unreadable properties.
     const code = Reflect.get(error, 'code')
 
     return typeof code === 'string' ? code : undefined
@@ -29,7 +29,7 @@ export function toError(error: unknown, fallback: string): Error {
 
     const message =
       error !== null && (typeof error === 'object' || typeof error === 'function')
-        ? Reflect.get(error, 'message') // oxlint-disable-line anti-slop/no-reflect-get -- Preserve readable message fields on non-Error failures, including virtual Proxy fields.
+        ? Reflect.get(error, 'message') // oxlint-disable-line quality/no-reflect-get -- Preserve readable message fields on non-Error failures, including virtual Proxy fields.
         : undefined
 
     return new Error(typeof message === 'string' ? message : getErrorMessage(error, fallback), { cause: error })

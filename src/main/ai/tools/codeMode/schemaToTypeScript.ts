@@ -1,4 +1,4 @@
-// oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- Declaration generation inspects raw schema keywords without asserting that a whole dialect was validated.
+// oxlint-disable-next-line quality/no-unsafe-dictionary-type -- Declaration generation inspects raw schema keywords without asserting that a whole dialect was validated.
 type SchemaContainer = Readonly<Record<string, unknown>>
 
 function isSchemaContainer(value: unknown): value is SchemaContainer {

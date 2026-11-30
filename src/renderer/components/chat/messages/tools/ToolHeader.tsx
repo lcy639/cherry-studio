@@ -105,7 +105,7 @@ const getAgentToolLabel = (toolName: string, t: Translate): string => {
 
 function getStringArg(args: unknown, key: string): string | undefined {
   if (!args || typeof args !== 'object' || Array.isArray(args)) return undefined
-  // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- SAFETY: args is a non-array object; its fields remain unknown and the selected value is checked below.
+  // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- SAFETY: args is a non-array object; its fields remain unknown and the selected value is checked below.
   const value = (args as Record<string, unknown>)[key]
 
   return typeof value === 'string' && value.trim() ? value.trim() : undefined

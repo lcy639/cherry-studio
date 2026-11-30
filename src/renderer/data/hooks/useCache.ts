@@ -365,7 +365,7 @@ function shallowEqual(a: unknown, b: unknown): boolean {
   // SAFETY: Both operands are plain objects; the own-key checks index only opaque values for identity comparison.
   return keysA.every(
     (key) =>
-      // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- Both containers are verified plain objects; selector-owned field values remain opaque for identity comparison.
+      // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- Both containers are verified plain objects; selector-owned field values remain opaque for identity comparison.
       Object.hasOwn(b, key) && Object.is((a as Record<string, unknown>)[key], (b as Record<string, unknown>)[key])
   )
 }

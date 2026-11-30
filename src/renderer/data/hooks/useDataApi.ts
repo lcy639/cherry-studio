@@ -800,7 +800,7 @@ export function useReadCache() {
   return useCallback(
     <TResponse = unknown>(
       path: ConcreteApiPaths | TemplateApiPaths,
-      // oxlint-disable-next-line anti-slop/no-object-parameters -- Cache identity accepts endpoint-owned query objects without interpreting or validating their fields.
+      // oxlint-disable-next-line quality/no-object-parameters -- Cache identity accepts endpoint-owned query objects without interpreting or validating their fields.
       query?: object,
       infinite?: { limit: number }
     ): TResponse | undefined => {
@@ -857,7 +857,7 @@ export function useWriteCache() {
     async <TResponse = unknown>(
       path: ConcreteApiPaths | TemplateApiPaths,
       value: TResponse,
-      // oxlint-disable-next-line anti-slop/no-object-parameters -- Cache identity accepts endpoint-owned query objects without interpreting or validating their fields.
+      // oxlint-disable-next-line quality/no-object-parameters -- Cache identity accepts endpoint-owned query objects without interpreting or validating their fields.
       query?: object
     ): Promise<void> => {
       const hasQuery = query !== undefined && Object.keys(query).length > 0
@@ -1174,7 +1174,7 @@ function useInfiniteCacheWriter<Page>(resolvedPath: string, options?: InfiniteCa
 
       if (!Array.isArray(pages)) {
         const aggregateState = { ...cache.get(infiniteCacheKey) }
-        // oxlint-disable-next-line anti-slop/no-known-value-widening -- SAFETY: Only SWR's private length key is deleted from a detached clone; its value is never interpreted.
+        // oxlint-disable-next-line quality/no-known-value-widening -- SAFETY: Only SWR's private length key is deleted from a detached clone; its value is never interpreted.
         delete (aggregateState as { _l?: unknown })._l
         cache.set(infiniteCacheKey, aggregateState)
       }

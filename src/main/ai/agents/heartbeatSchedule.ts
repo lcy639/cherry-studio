@@ -72,7 +72,7 @@ type HeartbeatJobInputTemplate = {
   reuseRevision: number
 }
 
-// oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- Historical job templates retain arbitrary fields; heartbeat identity and drift checks validate only the fields they consume.
+// oxlint-disable-next-line quality/no-unsafe-dictionary-type -- Historical job templates retain arbitrary fields; heartbeat identity and drift checks validate only the fields they consume.
 type TemplateFields = Readonly<Record<string, unknown>>
 
 function isTemplateContainer(value: unknown): value is TemplateFields {

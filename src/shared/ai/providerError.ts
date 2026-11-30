@@ -116,17 +116,17 @@ function payloadText(value: unknown, decodeDepth = 0): string {
 
   if (!value || typeof value !== 'object' || Array.isArray(value)) return ''
 
-  // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- SAFETY: Only the object container is checked; SDK response data may retain arbitrary native fields.
+  // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- SAFETY: Only the object container is checked; SDK response data may retain arbitrary native fields.
   const payload = value as Record<string, unknown>
-  // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- SAFETY: The nested container is checked; each message candidate is validated as bounded text before display.
+  // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- SAFETY: The nested container is checked; each message candidate is validated as bounded text before display.
   const error = payload.error && typeof payload.error === 'object' ? (payload.error as Record<string, unknown>) : null
 
   const detail =
-    // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- SAFETY: The nested container is checked; provider detail fields remain unknown until the scalar readers validate them.
+    // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- SAFETY: The nested container is checked; provider detail fields remain unknown until the scalar readers validate them.
     payload.detail && typeof payload.detail === 'object' ? (payload.detail as Record<string, unknown>) : null
 
   const detailError =
-    // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- SAFETY: The nested container is checked; message extraction validates the selected field before display.
+    // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- SAFETY: The nested container is checked; message extraction validates the selected field before display.
     detail?.error && typeof detail.error === 'object' ? (detail.error as Record<string, unknown>) : null
 
   return (
@@ -148,17 +148,17 @@ function providerErrorCodes(value: unknown, decodeDepth = 0): string {
   }
 
   if (!value || typeof value !== 'object' || Array.isArray(value)) return ''
-  // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- SAFETY: Only the object container is checked; SDK response data may retain arbitrary native fields.
+  // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- SAFETY: Only the object container is checked; SDK response data may retain arbitrary native fields.
   const payload = value as Record<string, unknown>
 
   const detail =
-    // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- SAFETY: The nested container is checked; provider detail fields remain unknown until the scalar readers validate them.
+    // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- SAFETY: The nested container is checked; provider detail fields remain unknown until the scalar readers validate them.
     payload.detail && typeof payload.detail === 'object' ? (payload.detail as Record<string, unknown>) : null
 
   return [payload, payload.error, detail, detail?.error]
     .flatMap((entry) => {
       if (!entry || typeof entry !== 'object' || Array.isArray(entry)) return []
-      // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- SAFETY: The object container is checked; code and type are accepted only as bounded strings below.
+      // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- SAFETY: The object container is checked; code and type are accepted only as bounded strings below.
       const record = entry as Record<string, unknown>
 
       return [record.code, record.type].filter(
@@ -198,7 +198,7 @@ export function getSafeAiSdkErrorDiscriminants(source: unknown): SafeAiSdkErrorD
   const discriminants: SafeAiSdkErrorDiscriminants = {}
 
   if (source === null || typeof source !== 'object') return discriminants
-  // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- SAFETY: Only the object container is checked; native SDK extensions are validated field by field before redaction.
+  // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- SAFETY: Only the object container is checked; native SDK extensions are validated field by field before redaction.
   const record = source as Record<string, unknown>
 
   for (const field of SAFE_AI_SDK_STRING_FIELDS) {

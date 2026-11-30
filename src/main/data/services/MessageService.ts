@@ -217,7 +217,7 @@ function getStringField(value: unknown, key: string): string | undefined {
   if (!value || typeof value !== 'object') return undefined
 
   // SAFETY: value is a non-null object; the selected property stays unknown until checked below.
-  // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- Historical part extensions are opaque; preview only the selected field after checking its value.
+  // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- Historical part extensions are opaque; preview only the selected field after checking its value.
   const field = (value as Record<string, unknown>)[key]
 
   return typeof field === 'string' ? field : undefined
@@ -227,7 +227,7 @@ function getObjectField(value: unknown, key: string): object | undefined {
   if (!value || typeof value !== 'object') return undefined
 
   // SAFETY: value is a non-null object; the selected property stays unknown until checked below.
-  // oxlint-disable-next-line anti-slop/no-unsafe-dictionary-type -- Historical part extensions are opaque; check the selected container before reading nested preview fields.
+  // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- Historical part extensions are opaque; check the selected container before reading nested preview fields.
   const field = (value as Record<string, unknown>)[key]
 
   return field && typeof field === 'object' ? field : undefined
